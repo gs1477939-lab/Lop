@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Canal - Crescimento Digital</title>
+    
+    <!-- Meta Tags SEO -->
+    <meta name="description" content="Confira meus vídeos e ajude meu canal a crescer!">
+    <meta name="keywords" content="youtube, videos, crescimento, inscritos, conteúdo">
+    <meta property="og:title" content="Meu Canal - YouTube">
+    <meta property="og:description" content="Descrição atraente do seu canal">
+    <meta property="og:image" content="https://seuusuario.github.io/thumbnail.jpg">
+    <meta property="og:url" content="https://seuusuario.github.io">
+    <meta name="twitter:card" content="summary_large_image">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #0f0f0f;
+            color: #fff;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(90deg, #ff0000, #ff5e00);
+            padding: 20px 0;
+            text-align: center;
+            border-bottom: 5px solid #fff;
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            margin-top: 10px;
+        }
+
+        /* Navigation */
+        nav {
+            background: #1c1c1c;
+            padding: 10px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        nav ul li {
+            margin: 0 15px;
+        }
+        
+        nav ul li a {
+            color: #ff5e00;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+            font-size: 1.1rem;
+        }
+        
+        nav ul li a:hover {
+            color: #fff;
+        }
+
+        /* Loader */
+        .loader {
+            display: flex;
+            justify-content: center;
+            padding: 40px 0;
+        }
+        
+        .loader .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #333;
+            border-top: 4px solid #ff5e00;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Videos Section */
+        .videos {
+            padding: 40px 0;
+        }
+        
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .video-card {
+            background: #1c1c1c;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .video-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 94, 0, 0.3);
+        }
+        
+        .video-card iframe {
+            width: 100%;
+            height: 200px;
+            border: none;
+        }
+        
+        .video-info {
+            padding: 15px;
+        }
+        
+        .video-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: #ff5e00;
+        }
+        
+        .video-info p {
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+
+        /* Stats Section */
+        .stats {
+            background: #1c1c1c;
+            padding: 30px 0;
+            text-align: center;
+            border-radius: 10px;
+            margin: 40px 0;
+        }
+        
+        .stats-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .stat-item {
+            padding: 20px;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #ff5e00;
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            color: #ccc;
+        }
+
+        /* CTA Section */
+        .cta {
+            text-align: center;
+            padding: 40px 0;
+            background: linear-gradient(135deg, #1c1c1c, #2c2c2c);
+            margin: 40px 0;
+            border-radius: 10px;
+        }
+        
+        .cta h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #ff5e00;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .cta-button {
+            background: #ff0000;
+            color: #fff;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .cta-button:hover {
+            background: #ff5e00;
+            transform: translateY(-2px);
+        }
+
+        /* Social Links */
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.3s;
+            font-size: 1.2rem;
+        }
+        
+        .social-icon:hover {
+            transform: scale(1.1);
+            background: #ff5e00;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            background: #1c1c1c;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 40px 0;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #ff5e00;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #333;
+            border-radius: 5px;
+            background: #2c2c2c;
+            color: #fff;
+            font-size: 1rem;
+        }
+        
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            background: #000;
+            margin-top: 40px;
+        }
+        
+        footer p {
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav ul li {
+                margin: 5px 0;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .stats-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .social-links {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <h1>🎬 Meu Canal de Vídeos</h1>
+            <p>Compartilhe e cresça comigo! Inscreva-se e apoie o canal.</p>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="#videos">Vídeos</a></li>
+                <li><a href="#stats">Estatísticas</a></li>
+                <li><a href="#cta">Apoiar</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Videos Section -->
+    <section id="videos" class="videos container">
+        <h2>📺 Últimos Vídeos</h2>
+        <div class="loader">
+            <div class="spinner"></div>
+        </div>
+        <div class="video-grid" id="video-container">
+            <!-- Os vídeos serão carregados aqui pelo JavaScript -->
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section id="stats" class="stats container">
+        <h2>📈 Estatísticas do Canal</h2>
+        <div class="stats-container">
+            <div class="stat-item">
+                <span id="subCount" class="stat-number">0</span>
+                <span class="stat-label">Inscritos</span>
+            </div>
+            <div class="stat-item">
+                <span id="videoCount" class="stat-number">0</span>
+                <span class="stat-label">Vídeos</span>
+            </div>
+            <div class="stat-item">
+                <span id="viewCount" class="stat-number">0</span>
+                <span class="stat-label">Visualizações</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="cta" class="cta container">
+        <h2>🔥 Ajuda aí, me segue nas redes!</h2>
+        <p>Compartilhe este site para ajudar o canal a crescer.</p>
+        
+        <div class="cta-buttons">
+            <a href="https://www.youtube.com/channel/SEU_CANAL_AQUI?sub_confirmation=1" class="cta-button" target="_blank">🎥 Inscreva-se</a>
+            <button onclick="shareSite()" class="cta-button">📤 Compartilhar Agora</button>
+            <a href="https://youtube.com/SEU_CANAL" class="cta-button" target="_blank">👉 Ver Canal</a>
+        </div>
+        
+        <div class="social-links">
+            <a href="https://youtube.com/SEU_CANAL" class="social-icon" target="_blank">YT</a>
+            <a href="https://instagram.com/SEU_INSTAGRAM" class="social-icon" target="_blank">IG</a>
+            <a href="https://tiktok.com/@SEU_TIKTOK" class="social-icon" target="_blank">TT</a>
+            <a href="https://twitter.com/SEU_TWITTER" class="social-icon" target="_blank">X</a>
+            <a href="https://discord.gg/SEU_DISCORD" class="social-icon" target="_blank">DC</a>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contato" class="container">
+        <h2>📩 Contato para Parcerias</h2>
+        <div class="contact-form">
+            <form id="contact-form">
+                <div class="form-group">
+                    <label for="name">Nome</label>
+                    <input type="text" id="name" placeholder="Seu nome" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="Seu email" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Mensagem</label>
+                    <textarea id="message" placeholder="Sua mensagem ou proposta de parceria..." required></textarea>
+                </div>
+                <button type="submit" class="cta-button">Enviar Mensagem</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>© 2023 Meu Canal. Todos os direitos reservados.</p>
+            <p>Site desenvolvido para crescimento do canal | <a href="https://github.com/seuusuario" style="color: #ff5e00;">GitHub</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // CONFIGURAÇÃO - SUBSTITUA COM SEUS DADOS!
+        const CONFIG = {
+            CHANNEL_ID: 'SEU_ID_DO_CANAL', // ID do canal YouTube
+            API_KEY: 'SUA_CHAVE_API', // Obtenha em: https://console.cloud.google.com/
+            SOCIAL: {
+                YOUTUBE: 'https://youtube.com/SEU_CANAL',
+                INSTAGRAM: 'https://instagram.com/SEU_INSTAGRAM',
+                TIKTOK: 'https://tiktok.com/@SEU_TIKTOK',
+                TWITTER: 'https://twitter.com/SEU_TWITTER',
+                DISCORD: 'https://discord.gg/SEU_DISCORD'
+            }
+        };
+
+        // Elementos DOM
+        const videoContainer = document.getElementById('video-container');
+        const loader = document.querySelector('.loader');
+        const subCount = document.getElementById('subCount');
+        const videoCount = document.getElementById('videoCount');
+        const viewCount = document.getElementById('viewCount');
+        const contactForm = document.getElementById('contact-form');
+
+        // Função para buscar vídeos do canal
+        async function fetchVideos() {
+            try {
+                const response = await fetch(
+                    `https://www.googleapis.com/youtube/v3/search?key=${CONFIG.API_KEY}&channelId=${CONFIG.CHANNEL_ID}&part=snippet,id&order=date&maxResults=12`
+                );
+                const data = await response.json();
+                
+                if (data.items && data.items.length > 0) {
+                    videoContainer.innerHTML = '';
+                    
+                    data.items.forEach(item => {
+                        if (item.id.kind === 'youtube#video') {
+                            const videoCard = document.createElement('div');
+                            videoCard.className = 'video-card';
+                            videoCard.innerHTML = `
+                                <iframe 
+                                    src="https://www.youtube.com/embed/${item.id.videoId}" 
+                                    frameborder="0" 
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                    allowfullscreen>
+                                </iframe>
+                                <div class="video-info">
+                                    <h3>${item.snippet.title}</h3>
+                                    <p>${item.snippet.description.substring(0, 100)}...</p>
+                                </div>
+                            `;
+                            videoContainer.appendChild(videoCard);
+                        }
+                    });
+                    
+                    loader.style.display = 'none';
+                }
+            } catch (error) {
+                console.error('Erro ao carregar vídeos:', error);
+                videoContainer.innerHTML = '<p>Erro ao carregar vídeos. Atualize a página.</p>';
+                loader.style.display = 'none';
+            }
+        }
+
+        // Função para atualizar estatísticas do canal
+        async function updateChannelStats() {
+            try {
+                const response = await fetch(
+                    `https://www.googleapis.com/youtube/v3/channels?part=statistics&id=${CONFIG.CHANNEL_ID}&key=${CONFIG.API_KEY}`
+                );
+                const data = await response.json();
+                
+                if (data.items && data.items.length > 0) {
+                    const stats = data.items[0].statistics;
+                    subCount.textContent = parseInt(stats.subscriberCount).toLocaleString('pt-BR');
+                    videoCount.textContent = parseInt(stats.videoCount).toLocaleString('pt-BR');
+                    viewCount.textContent = parseInt(stats.viewCount).toLocaleString('pt-BR');
+                }
+            } catch (error) {
+                console.error('Erro ao carregar estatísticas:', error);
+            }
+        }
+
+        // Função para compartilhar o site
+        function shareSite() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Confira este canal incrível!',
+                    text: 'Dá uma olhada nesse canal que eu curto!',
+                    url: window.location.href
+                })
+                .then(() => console.log('Compartilhado com sucesso!'))
+                .catch((error) => console.error('Erro ao compartilhar:', error));
+            } else {
+                alert('Copie o link e compartilhe manualmente: ' + window.location.href);
+            }
+        }
+
+        // Formspree para forms gratuitos
+        contactForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const formData = new FormData();
+            formData.append('name', document.getElementById('name').value);
+            formData.append('email', document.getElementById('email').value);
+            formData.append('message', document.getElementById('message').value);
+            
+            try {
+                const response = await fetch('https://formspree.io/f/SEU_FORM_ID', {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+                
+                if (response.ok) {
+                    alert('Mensagem enviada com sucesso!');
+                    contactForm.reset();
+                } else {
+                    alert('Erro ao enviar mensagem. Tente novamente.');
+                }
+            } catch (error) {
+                console.error('Erro:', error);
+                alert('Erro ao enviar mensagem. Tente novamente.');
+            }
+        });
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', () => {
+            fetchVideos();
+            updateChannelStats();
+            
+            // Atualiza estatísticas a cada 5 minutos
+            setInterval(updateChannelStats, 300000);
+        });
+
+        // Google Analytics (opcional)
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'SEU_ID_DO_ANALYTICS');
+    </script>
+
+    <!-- Google Analytics Script -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=SEU_ID_DO_ANALYTICS"></script>
+</body>
+  </html>
